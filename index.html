@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPath Finder - Smart Career Guidance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .career-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        #hero-bg {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        .chatbot-container {
+            transition: all 0.3s ease;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        .chatbot-container.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .quiz-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i data-feather="compass" class="text-blue-600"></i>
+                <span class="text-xl font-bold text-blue-600">CareerWise</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                <a href="#quiz" class="text-gray-700 hover:text-blue-600 font-medium">Career Quiz</a>
+                <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium">About</a>
+            </div>
+            <button class="md:hidden">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section id="home" class="relative overflow-hidden" id="hero-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-8 items-center">
+                <div class="mb-12 lg:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                        Find Your <span class="gradient-text">Perfect Career</span> Path
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8">
+                        CareerWise helps you discover your strengths, explore career options and suggestions that matches your profile.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#assessment" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-medium text-center transition duration-300">
+                            Take Assessment
+                        </a>
+                        <a href="#features" class="border border-gray-300 hover:border-indigo-600 text-gray-700 hover:text-indigo-600 px-6 py-3 rounded-lg font-medium text-center transition duration-300">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://static.photos/technology/1024x576/1" alt="Career Guidance" class="rounded-lg shadow-xl">
+                    <div class="absolute -bottom-6 -left-6 bg-indigo-100 w-24 h-24 rounded-full z-0"></div>
+                    <div class="absolute -top-6 -right-6 bg-purple-100 w-20 h-20 rounded-full z-0"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="py-16 px-4 bg-white">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Career Assessment Quiz</h2>
+            
+            <div id="quiz-container">
+                <div class="mb-8">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-sm font-medium text-gray-600">Progress</span>
+                        <span id="progress-text" class="text-sm font-medium text-gray-600">1/6</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div id="progress-bar" class="progress-bar bg-blue-600 h-2.5 rounded-full" style="width: 16.66%"></div>
+                    </div>
+                </div>
+                
+                <div id="question-container" class="mb-8">
+                    <h3 id="question" class="text-xl font-semibold text-gray-800 mb-6">What is your highest level of education?</h3>
+                    <div class="space-y-4">
+                        <button class="quiz-option w-full text-left bg-gray-50 hover:bg-blue-50 border border-gray-200 rounded-lg p-4 transition">
+                            High School or equivalent
+                        </button>
+                        <button class="quiz-option w-full text-left bg-gray-50 hover:bg-blue-50 border border-gray-200 rounded-lg p-4 transition">
+                            Associate Degree
+                        </button>
+                        <button class="quiz-option w-full text-left bg-gray-50 hover:bg-blue-50 border border-gray-200 rounded-lg p-4 transition">
+                            Bachelor's Degree
+                        </button>
+                        <button class="quiz-option w-full text-left bg-gray-50 hover:bg-blue-50 border border-gray-200 rounded-lg p-4 transition">
+                            Master's Degree or higher
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between">
+                    <button id="prev-btn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-6 rounded-lg hidden">
+                        <i data-feather="arrow-left" class="mr-2"></i> Previous
+                    </button>
+                    <button id="next-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg ml-auto">
+                        Next <i data-feather="arrow-right" class="ml-2"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="results-container" class="hidden mt-12 p-8 bg-blue-50 rounded-lg">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        <i data-feather="award" class="text-blue-600 w-8 h-8"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Your Career Recommendations</h3>
+                        <div id="career-results" class="space-y-4">
+                            </div>
+                        <button id="retake-quiz" class="mt-6 bg-white hover:bg-gray-100 text-blue-600 font-medium py-2 px-6 rounded-lg border border-blue-600">
+                            Retake Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-16 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">How CareerWise Works to help you find your career path</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="edit" class="text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Take the Quiz</h3>
+                    <p class="text-gray-600">Answer 6 simple questions about your education, skills, and interests.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="bar-chart-2" class="text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Get Analyzed</h3>
+                    <p class="text-gray-600">Our smart algorithm analyzes your responses to understand your profile.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="briefcase" class="text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Receive Recommendations</h3>
+                    <p class="text-gray-600">Get personalized career suggestions that matches your profile.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="fixed bottom-6 right-6">
+        <button id="chatbot-toggle" class="bg-blue-600 hover:bg-blue-700 text-white rounded-full p-4 shadow-lg">
+            <i data-feather="message-square"></i>
+        </button>
+    </div>
+
+    <div id="chatbot-container" class="chatbot-container fixed bottom-24 right-6 w-80 bg-white rounded-lg shadow-xl overflow-hidden hidden">
+        <div class="bg-blue-600 text-white p-4 flex justify-between items-center">
+            <h3 class="font-medium">CareerPath Finder Assistant</h3>
+            <button id="chatbot-close" class="text-white hover:text-blue-200">
+                <i data-feather="x"></i>
+            </button>
+        </div>
+        <div id="chatbot-messages" class="h-64 p-4 overflow-y-auto bg-gray-50">
+            <div class="mb-4">
+                <div class="bg-blue-100 text-gray-800 rounded-lg p-3 max-w-xs">
+                    <p>Hello! I'm here to help with any career questions you have. How can I assist you today?</p>
+                </div>
+            </div>
+        </div>
+        <div class="p-4 border-t">
+            <div class="flex">
+                <input id="chatbot-input" type="text" placeholder="Type your question..." class="flex-1 border border-gray-300 rounded-l-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <button id="chatbot-send" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-r-lg">
+                    <i data-feather="send"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+   <footer class="bg-gray-800 text-white py-12 px-4">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-8">
+        <div>
+            <div class="flex items-center space-x-2 mb-4">
+                <i data-feather="compass" class="h-8 w-8 text-blue-400"></i>
+                <span class="ml-2 text-xl font-bold">CareerWise</span>
+            </div>
+            <p class="mt-4 text-gray-400">Your smart career guidance platform helping you find the perfect career path.</p>
+            <div class="mt-6 flex space-x-6">
+                <a href="#" class="text-gray-400 hover:text-white">
+                    <i data-feather="facebook" class="h-6 w-6"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white">
+                    <i data-feather="twitter" class="h-6 w-6"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white">
+                    <i data-feather="instagram" class="h-6 w-6"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/pratyush-chauhan-483276330?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="text-gray-400 hover:text-white">
+                    <i data-feather="linkedin" class="h-6 w-6"></i>
+                </a>
+            </div>
+        </div>
+        <div>
+            <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+                <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                <li><a href="#quiz" class="text-gray-400 hover:text-white">Career Quiz</a></li>
+                <li><a href="#about" class="text-gray-400 hover:text-white">About</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-lg font-semibold mb-4">Resources</h4>
+            <ul class="space-y-2">
+                <li><a href="#" class="text-gray-400 hover:text-white">Career Tips</a></li>
+                <li><a href="#" class="text-gray-400 hover:text-white">Job Search</a></li>
+                <li><a href="#" class="text-gray-400 hover:text-white">Resume Tips</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-lg font-semibold mb-4">Contact</h4>
+            <ul class="space-y-2">
+                <li class="flex items-center">
+                    <i data-feather="mail" class="w-4 h-4 mr-2 text-blue-400"></i>
+                    <span class="text-gray-400">pratyushchauhan457@gmail.com</span>
+                </li>
+                <li class="flex items-center">
+                    <i data-feather="phone" class="w-4 h-4 mr-2 text-blue-400"></i>
+                    <span class="text-gray-400">+91-9301652485</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="max-w-6xl mx-auto mt-8 pt-8 border-t border-gray-700 text-center text-gray-400">
+        <p>&copy; 2025 CareerWise. All rights reserved.</p>
+    </div>
+</footer>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Quiz Data
+        const quizQuestions = [
+            {
+                question: "What is your highest level of education?",
+                options: [
+                    "High School or equivalent",
+                    "Associate Degree",
+                    "Bachelor's Degree",
+                    "Master's Degree or higher"
+                ],
+                key: "education"
+            },
+            {
+                question: "Which field of study interests you the most?",
+                options: [
+                    "Science & Technology",
+                    "Business & Finance",
+                    "Arts & Humanities",
+                    "Healthcare",
+                    "Social Sciences",
+                    "Engineering"
+                ],
+                key: "interest"
+            },
+            {
+                question: "What type of work environment do you prefer?",
+                options: [
+                    "Office setting",
+                    "Remote work",
+                    "Outdoor/field work",
+                    "Creative/studio environment",
+                    "Laboratory/research setting"
+                ],
+                key: "environment"
+            },
+            {
+                question: "Which of these skills do you consider your strongest?",
+                options: [
+                    "Analytical thinking",
+                    "Creativity",
+                    "Leadership",
+                    "Technical skills",
+                    "Communication",
+                    "Problem-solving"
+                ],
+                key: "skills"
+            },
+            {
+                question: "What is your preferred salary expectation?",
+                options: [
+                    "Entry-level (starting career)",
+                    "Mid-range (experienced professional)",
+                    "High salary (senior/executive level)"
+                ],
+                key: "salary"
+            },
+            {
+                question: "How important is work-life balance to you?",
+                options: [
+                    "Extremely important",
+                    "Important but willing to work hard",
+                    "Less important than career growth"
+                ],
+                key: "balance"
+            }
+        ];
+
+        // Career Recommendations based on quiz answers
+   const careerRecommendations = {
+  "science_tech_analytical": [
+    {
+      title: "Data Scientist",
+      description: "Build models, analyze data, and translate insights into business decisions.",
+      salary: {
+        entry: "$60,000 - $90,000",
+        mid: "$95,000 - $140,000",
+        senior: "$140,000 - $220,000"
+      },
+      education: "Bachelor's/Master's in CS, Statistics, Math, or related",
+      skills: ["Python", "SQL", "Statistics", "ML frameworks (scikit-learn, TensorFlow)"],
+      path: "Start with data analysis projects, Kaggle, and a portfolio of end-to-end models."
+    },
+    {
+      title: "Machine Learning Engineer",
+      description: "Productionize ML models, optimize pipelines and ensure scalable deployments.",
+      salary: {
+        entry: "$70,000 - $100,000",
+        mid: "$110,000 - $160,000",
+        senior: "$160,000 - $260,000"
+      },
+      education: "Bachelor's/Master's in CS, AI, or related",
+      skills: ["Python", "TensorFlow/PyTorch", "MLOps", "Docker/Kubernetes"],
+      path: "Work on model deployment, learn MLOps tooling, contribute to real projects."
+    },
+    {
+      title: "Business Intelligence (BI) Analyst",
+      description: "Turn raw data into dashboards and actionable reports for stakeholders.",
+      salary: {
+        entry: "$50,000 - $75,000",
+        mid: "$75,000 - $110,000",
+        senior: "$110,000 - $150,000"
+      },
+      education: "Bachelor's in any quantitative field",
+      skills: ["SQL", "Excel", "Power BI/Tableau", "data modeling"],
+      path: "Build dashboards, automate reports, and learn stakeholder storytelling."
+    },
+    {
+      title: "Software Engineer (Full Stack)",
+      description: "Design, implement and maintain front-end and back-end systems.",
+      salary: {
+        entry: "$60,000 - $90,000",
+        mid: "$95,000 - $140,000",
+        senior: "$140,000 - $210,000"
+      },
+      education: "Bachelor's in CS or related (or strong portfolio)",
+      skills: ["JS/TS", "React/Angular", "Node/Express", "Databases"],
+      path: "Ship projects, learn system design, contribute to open-source or internships."
+    }
+  ],
+
+  "business_finance_leadership": [
+    {
+      title: "Financial Analyst",
+      description: "Analyze financial data, build forecasts and help guide investment decisions.",
+      salary: {
+        entry: "$55,000 - $80,000",
+        mid: "$80,000 - $120,000",
+        senior: "$120,000 - $200,000"
+      },
+      education: "Bachelor's in Finance/Econ/Business",
+      skills: ["Excel", "Financial modeling", "SQL", "Power BI"],
+      path: "Start with internships, learn modeling, get CFA/finance courses if serious."
+    },
+    {
+      title: "Management Consultant",
+      description: "Solve business problems, improve performance, and advise leadership.",
+      salary: {
+        entry: "$70,000 - $95,000",
+        mid: "$95,000 - $160,000",
+        senior: "$160,000 - $300,000+"
+      },
+      education: "Bachelor's or MBA preferred",
+      skills: ["Problem solving", "Presentation", "Excel", "stakeholder management"],
+      path: "Case prep, internships at consulting firms, build structured thinking."
+    },
+    {
+      title: "Product Manager (PM)",
+      description: "Define product vision, prioritize features and coordinate cross-functional teams.",
+      salary: {
+        entry: "$80,000 - $110,000",
+        mid: "$110,000 - $160,000",
+        senior: "$160,000 - $260,000"
+      },
+      education: "Varied (CS/Business helpful)",
+      skills: ["Roadmapping", "user research", "analytics", "communication"],
+      path: "Gain domain experience (engineering/marketing), run small products or features."
+    },
+    {
+      title: "Corporate Finance / FP&A",
+      description: "Plan budgets, analyze business performance and support strategic decisions.",
+      salary: {
+        entry: "$60,000 - $90,000",
+        mid: "$90,000 - $130,000",
+        senior: "$130,000 - $210,000"
+      },
+      education: "Bachelor's in Finance/Accounting",
+      skills: ["Excel", "forecasting", "business partnering", "ERP familiarity"],
+      path: "Start in accounting/finance ops, learn forecasting and business partnering."
+    }
+  ],
+
+  "healthcare_communication": [
+    {
+      title: "Registered Nurse (RN)",
+      description: "Provide patient care, coordinate treatments, and educate patients.",
+      salary: {
+        entry: "$55,000 - $75,000",
+        mid: "$75,000 - $95,000",
+        senior: "$95,000 - $125,000"
+      },
+      education: "Associate/Bachelor's in Nursing + licensing",
+      skills: ["Patient care", "communication", "clinical knowledge"],
+      path: "Complete nursing program, pass licensing exams, get clinical experience."
+    },
+    {
+      title: "Physician Assistant (PA)",
+      description: "Support physicians, examine patients, and deliver care under supervision.",
+      salary: {
+        entry: "$90,000 - $110,000",
+        mid: "$110,000 - $140,000",
+        senior: "$140,000 - $180,000"
+      },
+      education: "Master's from accredited PA program",
+      skills: ["clinical skills", "diagnostics", "patient communication"],
+      path: "Finish PA program, clinical rotations, and certification/licensing."
+    },
+    {
+      title: "Healthcare Data Analyst",
+      description: "Analyze care outcomes, costs and usage to improve healthcare delivery.",
+      salary: {
+        entry: "$60,000 - $85,000",
+        mid: "$85,000 - $120,000",
+        senior: "$120,000 - $160,000"
+      },
+      education: "Bachelor's in health informatics/statistics or related",
+      skills: ["SQL", "R/Python", "EHR familiarity", "data visualization"],
+      path: "Learn healthcare data systems, do analytics projects focused on outcomes."
+    },
+    {
+      title: "Public Health Specialist / Epidemiologist",
+      description: "Study health trends and design interventions at population level.",
+      salary: {
+        entry: "$55,000 - $80,000",
+        mid: "$80,000 - $120,000",
+        senior: "$120,000 - $180,000"
+      },
+      education: "MPH / related",
+      skills: ["epidemiology", "statistics", "policy analysis"],
+      path: "Get public health masters, work on research projects or NGOs."
+    }
+  ],
+
+  "arts_creativity": [
+    {
+      title: "Graphic Designer",
+      description: "Design brand visuals, marketing creatives and product UI elements.",
+      salary: {
+        entry: "$35,000 - $50,000",
+        mid: "$50,000 - $80,000",
+        senior: "$80,000 - $120,000"
+      },
+      education: "Bachelor's in Design or strong portfolio",
+      skills: ["Adobe Suite", "typography", "visual storytelling"],
+      path: "Build a portfolio, freelance small gigs, then join agencies or in-house teams."
+    },
+    {
+      title: "UX / Product Designer",
+      description: "Research users, design flows and wireframes to improve product experience.",
+      salary: {
+        entry: "$65,000 - $85,000",
+        mid: "$85,000 - $130,000",
+        senior: "$130,000 - $200,000"
+      },
+      education: "Design/psychology/CS background helpful",
+      skills: ["user research", "Figma/Sketch", "prototyping", "usability testing"],
+      path: "Do UX bootcamps, build case-study projects, and freelance or intern."
+    },
+    {
+      title: "Content Strategist / Marketing Manager",
+      description: "Plan campaigns, create content strategy and drive user engagement.",
+      salary: {
+        entry: "$45,000 - $65,000",
+        mid: "$65,000 - $100,000",
+        senior: "$100,000 - $160,000"
+      },
+      education: "Marketing/Communications degree helpful",
+      skills: ["content creation", "SEO", "analytics", "campaign planning"],
+      path: "Manage small campaigns, grow to own brand channels and strategy."
+    },
+    {
+      title: "Animator / Motion Designer",
+      description: "Create motion graphics for ads, videos and product experiences.",
+      salary: {
+        entry: "$40,000 - $60,000",
+        mid: "$60,000 - $95,000",
+        senior: "$95,000 - $140,000"
+      },
+      education: "Design/animation diploma or portfolio",
+      skills: ["After Effects", "Cinema 4D", "storyboarding"],
+      path: "Build showreel, freelance, then target studios or in-house roles."
+    }
+  ],
+
+  "engineering_technical": [
+    {
+      title: "Mechanical Engineer",
+      description: "Design and test mechanical systems for products and infrastructure.",
+      salary: {
+        entry: "$60,000 - $80,000",
+        mid: "$80,000 - $120,000",
+        senior: "$120,000 - $170,000"
+      },
+      education: "Bachelor's in Mechanical Engineering",
+      skills: ["CAD", "FEA", "manufacturing processes"],
+      path: "Internships, design projects, and certifications in CAD/analysis."
+    },
+    {
+      title: "Civil Engineer",
+      description: "Plan, design and supervise construction of infrastructure projects.",
+      salary: {
+        entry: "$55,000 - $75,000",
+        mid: "$75,000 - $110,000",
+        senior: "$110,000 - $160,000"
+      },
+      education: "Bachelor's in Civil Engineering",
+      skills: ["structural analysis", "project management", "AutoCAD"],
+      path: "Site internships, licensure (where applicable), and project exposure."
+    },
+    {
+      title: "Electrical / Electronics Engineer",
+      description: "Design circuits, power systems, embedded systems or electronics products.",
+      salary: {
+        entry: "$60,000 - $85,000",
+        mid: "$85,000 - $125,000",
+        senior: "$125,000 - $180,000"
+      },
+      education: "Bachelor's in EEE/ECE",
+      skills: ["embedded C", "circuit design", "PCB design"],
+      path: "Hardware projects, internships, and PCB/firmware experience."
+    },
+    {
+      title: "Systems Engineer / Embedded Systems",
+      description: "Build low-level systems and integrate hardware-software stacks.",
+      salary: {
+        entry: "$65,000 - $90,000",
+        mid: "$90,000 - $130,000",
+        senior: "$130,000 - $200,000"
+      },
+      education: "Bachelor's in relevant engineering field",
+      skills: ["C/C++", "RTOS", "hardware debugging"],
+      path: "Work on embedded projects, learn debugging tools and firmware deployment."
+    }
+  ],
+
+  "devops_cloud_and_infra": [
+    {
+      title: "DevOps Engineer / SRE",
+      description: "Automate infra, build CI/CD, and keep systems reliable at scale.",
+      salary: {
+        entry: "$70,000 - $95,000",
+        mid: "$95,000 - $140,000",
+        senior: "$140,000 - $230,000"
+      },
+      education: "CS/IT degree or strong DevOps experience",
+      skills: ["Linux", "Docker", "Kubernetes", "Terraform", "monitoring"],
+      path: "Get hands-on with cloud providers, automate infra and build reliability projects."
+    },
+    {
+      title: "Cloud Engineer (AWS/Azure/GCP)",
+      description: "Design and maintain cloud architectures and services.",
+      salary: {
+        entry: "$70,000 - $95,000",
+        mid: "$95,000 - $150,000",
+        senior: "$150,000 - $250,000"
+      },
+      education: "CS/IT or cloud certifications",
+      skills: ["cloud services", "IaC", "security", "cost optimization"],
+      path: "Get certified, run deployments, and optimize running workloads."
+    }
+  ],
+
+  "cybersecurity_and_privacy": [
+    {
+      title: "Security Analyst",
+      description: "Monitor threats, respond to incidents and harden systems.",
+      salary: {
+        entry: "$60,000 - $85,000",
+        mid: "$85,000 - $120,000",
+        senior: "$120,000 - $180,000"
+      },
+      education: "CS/InfoSec background or certifications (CompTIA, CEH)",
+      skills: ["SIEM", "incident response", "network security"],
+      path: "Learn red/blue team basics, get certs, and practice on labs/CTFs."
+    },
+    {
+      title: "Security Engineer / Pentester",
+      description: "Find vulnerabilities, perform pen tests, and secure applications.",
+      salary: {
+        entry: "$65,000 - $95,000",
+        mid: "$95,000 - $140,000",
+        senior: "$140,000 - $220,000"
+      },
+      education: "Security-focused training and demonstrable skills",
+      skills: ["web app pentesting", "exploit dev", "OSINT"],
+      path: "Practice CTFs, publish write-ups, and build a bug-bounty track record."
+    }
+  ],
+
+  "teaching_research_and_academia": [
+    {
+      title: "University Researcher / PhD Track",
+      description: "Conduct research, publish papers and teach at universities.",
+      salary: {
+        entry: "$45,000 - $65,000 (research/assistant roles)",
+        mid: "$65,000 - $110,000 (postdoc/lecturer)",
+        senior: "$110,000 - $160,000+ (professorship varies widely)"
+      },
+      education: "Master's/PhD depending on role",
+      skills: ["research methods", "writing", "domain expertise"],
+      path: "Join research projects, publish papers, and pursue graduate studies."
+    },
+    {
+      title: "School Teacher / EdTech Specialist",
+      description: "Teach students or build learning products and curriculum in EdTech.",
+      salary: {
+        entry: "$30,000 - $45,000",
+        mid: "$45,000 - $70,000",
+        senior: "$70,000 - $110,000"
+      },
+      education: "BEd or subject degree; certifications helpful",
+      skills: ["communication", "curriculum design", "edtech tools"],
+      path: "Gain teaching experience, create lesson plans, and upskill in digital pedagogy."
+    }
+  ]
+};
+
+        // Chatbot responses
+const chatbotResponses = {
+  "hello": "Hey! 👋 I’m CareerPath Finder — here to help you figure out what clicks with your skills and goals. Tell me a bit (or just ask a question) — e.g., “what careers fit someone who likes coding and analytics?” — and I’ll give options, next steps, and resources.",
+  "hi": "Yo! Good to see you. If you want quick help, try asking: “suggest careers for mechanical engg grads,” “how to start in data science,” or “resume tips for freshers.” I’ll respond with roles, required skills, study paths, and practical next steps.",
+  "career advice": "Cool — I can give tailored advice. Share your education level + top 2 skills + one preference (remote vs office) and I’ll: 1) list 3 matching careers, 2) show what skills/certs you need, and 3) suggest immediate next steps (courses, projects, networking). Wanna try that now?",
+  "salary": "Salary depends on role, experience, location, and skills. Tell me the job title and city (or country) and I’ll give a realistic range, typical growth trajectory, and tips to boost pay (specialize, switch industries, or learn high-demand tools). Example: “software engineer, Bangalore” — try it.",
+  "education": "Different careers need different paths. Some need degrees (medicine, engineering), others care more about projects/portfolios (design, dev). Tell me the role you’re eyeing and I’ll list: required degrees, helpful certifications, and cheaper shortcuts (bootcamps, self-study projects).",
+  "job search": "Job hunting = strategy, not luck. Update your resume for each role, build a targeted LinkedIn headline, apply selectively with customised cover letters, and network (informational calls > blind applications). Want a checklist or a message template to DM recruiters? I can make both.",
+  "resume": "A strong resume: 1) Lead with a concise headline/summary, 2) Show impact with numbers (e.g., improved load time by 30%), 3) List relevant tools/tech and projects, 4) Keep it 1 page for freshers. Paste your resume text and I’ll give line-by-line edits if you want.",
+  "interview": "Crush interviews by prepping STAR stories (Situation, Task, Action, Result), researching the company, and practicing common tech/behavioural Qs. For technical roles, do timed coding practice and system-design sketches. Want mock questions or a 7-day prep plan?",
+  "skills": "Core skills: communication, problem-solving, and domain tools. For each target role I can break down must-have skills vs nice-to-have, suggest top free courses, and a 30-day hands-on practice plan (projects + challenges). Tell me the role and I’ll map the skill path.",
+  "default": "Hmm, I didn’t get that. Try asking specific things like: “Which careers suit an ECE grad?” or “How to transition from intern to full-time?” or say “resume review” and paste your resume. If you want, I can also ask you 3 quick questions to give personalized suggestions."
+};
+
+        // Quiz Logic
+        let currentQuestion = 0;
+        let userAnswers = {};
+        
+        // DOM Elements
+        const quizContainer = document.getElementById('quiz-container');
+        const questionContainer = document.getElementById('question-container');
+        const questionElement = document.getElementById('question');
+        const optionsContainer = questionContainer.querySelector('.space-y-4');
+        const nextButton = document.getElementById('next-btn');
+        const prevButton = document.getElementById('prev-btn');
+        const resultsContainer = document.getElementById('results-container');
+        const careerResults = document.getElementById('career-results');
+        const retakeQuiz = document.getElementById('retake-quiz');
+        const progressText = document.getElementById('progress-text');
+        const progressBar = document.getElementById('progress-bar');
+        
+        // Chatbot Elements
+        const chatbotToggle = document.getElementById('chatbot-toggle');
+        const chatbotContainer = document.getElementById('chatbot-container');
+        const chatbotClose = document.getElementById('chatbot-close');
+        const chatbotMessages = document.getElementById('chatbot-messages');
+        const chatbotInput = document.getElementById('chatbot-input');
+        const chatbotSend = document.getElementById('chatbot-send');
+        
+        // Load Question
+        function loadQuestion() {
+            const question = quizQuestions[currentQuestion];
+            questionElement.textContent = question.question;
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Add new options
+            question.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'quiz-option w-full text-left bg-gray-50 hover:bg-blue-50 border border-gray-200 rounded-lg p-4 transition';
+                button.textContent = option;
+                button.addEventListener('click', () => selectOption(option));
+                optionsContainer.appendChild(button);
+            });
+            
+            // Update progress
+            progressText.textContent = `${currentQuestion + 1}/${quizQuestions.length}`;
+            progressBar.style.width = `${((currentQuestion + 1) / quizQuestions.length) * 100}%`;
+            
+            // Show/hide previous button
+            if (currentQuestion === 0) {
+                prevButton.classList.add('hidden');
+            } else {
+                prevButton.classList.remove('hidden');
+            }
+            
+            // Change next button text on last question
+            if (currentQuestion === quizQuestions.length - 1) {
+                nextButton.innerHTML = 'Submit <i data-feather="check"></i>';
+            } else {
+                nextButton.innerHTML = 'Next <i data-feather="arrow-right"></i>';
+            }
+            
+            // Check if user already selected an option for this question
+            const currentKey = quizQuestions[currentQuestion].key;
+            if (userAnswers[currentKey]) {
+                const options = optionsContainer.querySelectorAll('.quiz-option');
+                options.forEach(option => {
+                    if (option.textContent === userAnswers[currentKey]) {
+                        option.classList.add('bg-blue-100', 'border-blue-300');
+                    }
+                });
+            }
+            
+            // Refresh feather icons
+            feather.replace();
+        }
+        
+        // Select Option
+        function selectOption(selectedOption) {
+            const options = optionsContainer.querySelectorAll('.quiz-option');
+            
+            // Remove selection from all options
+            options.forEach(option => {
+                option.classList.remove('bg-blue-100', 'border-blue-300');
+            });
+            
+            // Add selection to clicked option
+            event.target.classList.add('bg-blue-100', 'border-blue-300');
+            
+            // Store answer
+            const currentKey = quizQuestions[currentQuestion].key;
+            userAnswers[currentKey] = selectedOption;
+        }
+        
+        // Next Question
+        function nextQuestion() {
+            const currentKey = quizQuestions[currentQuestion].key;
+            
+            // Check if user has selected an option
+            if (!userAnswers[currentKey]) {
+                alert('Please select an option before continuing.');
+                return;
+            }
+            
+            // If not last question, go to next question
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                // If last question, show results
+                showResults();
+            }
+        }
+        
+        // Previous Question
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+        
+        // Show Results
+function showResults() {
+  // Hide quiz container
+  quizContainer.classList.add('hidden');
+
+  // Show results container
+  resultsContainer.classList.remove('hidden');
+
+  // Determine career recommendations based on answers (keep your existing logic or call determineCareerPath)
+  const careerPath = (function() {
+    if (userAnswers.interest === "Science & Technology" &&
+        (userAnswers.skills === "Analytical thinking" || userAnswers.skills === "Technical skills")) {
+      return "science_tech_analytical";
+    } else if (userAnswers.interest === "Business & Finance" &&
+               userAnswers.skills === "Leadership") {
+      return "business_finance_leadership";
+    } else if (userAnswers.interest === "Healthcare" &&
+               userAnswers.skills === "Communication") {
+      return "healthcare_communication";
+    } else if (userAnswers.interest === "Arts & Humanities" &&
+               userAnswers.skills === "Creativity") {
+      return "arts_creativity";
+    } else if (userAnswers.interest === "Engineering" &&
+               userAnswers.skills === "Technical skills") {
+      return "engineering_technical";
+    }
+    // fallback
+    return "science_tech_analytical";
+  })();
+
+  // Helper to format salary whether it's a string or object
+  function formatSalary(salary) {
+    if (!salary) return '';
+    if (typeof salary === 'string') return salary;
+    if (typeof salary === 'object') {
+      const parts = [];
+      if (salary.entry) parts.push(`<strong>Entry:</strong> ${salary.entry}`);
+      if (salary.mid) parts.push(`<strong>Mid:</strong> ${salary.mid}`);
+      if (salary.senior) parts.push(`<strong>Senior:</strong> ${salary.senior}`);
+      return parts.join(' &nbsp;|&nbsp; ');
+    }
+    return '';
+  }
+
+  // Get recommendations
+  const recommendations = careerRecommendations[careerPath] || [];
+
+  // Clear previous results
+  careerResults.innerHTML = '';
+
+  if (recommendations.length === 0) {
+    careerResults.innerHTML = '<p class="text-gray-600">No recommendations found. Try different answers.</p>';
+  }
+
+  // Add recommendations to DOM
+  recommendations.forEach(job => {
+    const jobElement = document.createElement('div');
+    jobElement.className = 'bg-white p-4 rounded-lg shadow-sm mb-4';
+
+    const salaryHtml = formatSalary(job.salary);
+    const educationHtml = job.education ? `<span class="ml-4"><i data-feather="book" class="w-4 h-4 mr-1"></i> ${job.education}</span>` : '';
+    const skillsHtml = job.skills && job.skills.length ? `<div class="mt-3 text-sm text-gray-600"><strong>Key skills:</strong> ${job.skills.join(', ')}</div>` : '';
+    const pathHtml = job.path ? `<div class="mt-2 text-sm text-gray-600"><strong>Path:</strong> ${job.path}</div>` : '';
+
+    jobElement.innerHTML = `
+      <h4 class="text-lg font-bold text-blue-600">${job.title}</h4>
+      <p class="text-gray-600 my-2">${job.description}</p>
+
+      <div class="flex items-center mt-2 text-sm text-gray-500">
+        <i data-feather="dollar-sign" class="w-4 h-4 mr-1"></i>
+        <span>${salaryHtml}</span>
+        ${educationHtml}
+      </div>
+
+      ${skillsHtml}
+      ${pathHtml}
+    `;
+
+    careerResults.appendChild(jobElement);
+  });
+
+  // Add resources section
+  const resourcesElement = document.createElement('div');
+  resourcesElement.className = 'mt-6';
+  resourcesElement.innerHTML = `
+    <h4 class="text-lg font-bold text-gray-800 mb-4">Next Steps</h4>
+    <ul class="space-y-3 text-gray-600">
+      <li class="flex items-start">
+        <i data-feather="search" class="w-5 h-5 mt-0.5 mr-3 text-blue-600"></i>
+        <span>Research these careers to learn more about day-to-day responsibilities.</span>
+      </li>
+      <li class="flex items-start">
+        <i data-feather="book" class="w-5 h-5 mt-0.5 mr-3 text-blue-600"></i>
+        <span>Look into educational requirements and programs.</span>
+      </li>
+      <li class="flex items-start">
+        <i data-feather="users" class="w-5 h-5 mt-0.5 mr-3 text-blue-600"></i>
+        <span>Connect with professionals in these fields for informational interviews.</span>
+      </li>
+    </ul>
+  `;
+  careerResults.appendChild(resourcesElement);
+
+  // Refresh feather icons (call once after DOM changes)
+  feather.replace();
+}
+
+        // Retake Quiz
+        function resetQuiz() {
+            currentQuestion = 0;
+            userAnswers = {};
+            quizContainer.classList.remove('hidden');
+            resultsContainer.classList.add('hidden');
+            loadQuestion();
+        }
+        
+        // Chatbot Functions
+        function toggleChatbot() {
+            chatbotContainer.classList.toggle('hidden');
+            chatbotContainer.classList.toggle('active');
+        }
+        
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message === '') return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            
+            // Get bot response
+            let response = "default";
+            for (const keyword in chatbotResponses) {
+                if (message.toLowerCase().includes(keyword)) {
+                    response = keyword;
+                    break;
+                }
+            }
+            
+            // Add slight delay for bot response
+            setTimeout(() => {
+                addMessage(chatbotResponses[response], 'bot');
+            }, 500);
+            
+            // Clear input
+            chatbotInput.value = '';
+        }
+        
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'mb-4';
+            
+            if (sender === 'user') {
+                messageDiv.innerHTML = `
+                    <div class="bg-blue-600 text-white rounded-lg p-3 max-w-xs ml-auto">
+                        <p>${text}</p>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="bg-blue-100 text-gray-800 rounded-lg p-3 max-w-xs">
+                        <p>${text}</p>
+                    </div>
+                `;
+            }
+            
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+        
+        // Event Listeners
+        nextButton.addEventListener('click', nextQuestion);
+        prevButton.addEventListener('click', previousQuestion);
+        retakeQuiz.addEventListener('click', resetQuiz);
+        
+        // Chatbot event listeners
+        chatbotToggle.addEventListener('click', toggleChatbot);
+        chatbotClose.addEventListener('click', toggleChatbot);
+        chatbotSend.addEventListener('click', sendMessage);
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        loadQuestion();
+    </script>
+</body>
+</html>
